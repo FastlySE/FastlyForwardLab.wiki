@@ -262,37 +262,34 @@ If the apply was successful, you should see the following:
 <img width="688" alt="Untitled 17" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/7ec6a19e-7fc2-43d9-9719-f72f99f122ba">   
 
 
-Verify the WAF policy has been created
+
+### Verify the WAF policy has been created    
 
 
-Assuming the Terraform apply command has executed without any errors, you will now be able to see that the WAF policy has been created within the NGWAF Console.
+Assuming the Terraform apply command has executed without any errors, you will now be able to see that the WAF policy has been created within the NGWAF Console.  
+
+When you log into the NGWAF Console using the credentials supplied above, you can navigate to the **Rules → Site Rules** Menu.   
+
+You should be able to now see that there is two WAF rules in place - one for **OWASP style** core attack protection, and another for **Anomaly style** attacks (like Abnormal paths, Malformed Data, Invalid Encoding, etc).    
+
+<img width="1448" alt="Untitled 18" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/df64731a-d110-4426-b474-1f03761caa99">   
+
+### Send Attack Request after WAF protection has been applied   
+
+Using the DVWA Website (studentx.fastlylab.com), repeat the same attacks that were used in the first exercise. You should be seeing that the behaviour has changed and the attacks will be blocked.   
+
+**Alternatively, ask the instructor to launch attacks against your DVWA website to save time in the lab.  **   
 
 
-
-When you log into the NGWAF Console using the credentials supplied above, you can navigate to the Rules → Site Rules Menu.
-
-You should be able to now see that there is two WAF rules in place - one for OWASP style core attack protection, and another for Anomaly style attacks (like Abnormal paths, Malformed Data, Invalid Encoding, etc)
+By default, when NGWAF blocks an attack, it returns a HTTP 406 Error back to the browser. Great for a B2B apps, but not always the best for Humans! This can be customised to include a custom block page by the Fastly Edge network - but if you see an error like below, then don’t be alarmed. As we can see its returning an HTTP 406 response.   
 
 
+<img width="367" alt="Untitled 19" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/f12092f2-e723-40ed-88b4-8627512a95d3">.    
 
+In the lab exercise, you should be seeing the following (very basic!) custom block page for any attacks that have been blocked:   
 
+<img width="646" alt="Untitled 20" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/413da107-fcff-48c9-92a6-573043e409f9">   
 
-
-
-
-Send Attack Request after WAF protection has been applied
-
-
-Using the DVWA Website (studentx.fastlylab.com), repeat the same attacks that were used in the first exercise. You should be seeing that the behaviour has changed and the attacks will be blocked.
-
-
-
-By default, when NGWAF blocks an attack, it returns a HTTP 406 Error back to the browser. This can be customised to include a custom block page by the Fastly Edge network - but if you see an error like below, then don’t be alarmed. As we can see its returning an HTTP 406 response.
-
-
-
-
-In the lab exercise, you should be seeing the following (very basic!) custom block page for any attacks that have been blocked:
 
 
 
