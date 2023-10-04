@@ -29,8 +29,9 @@ If you want good guides or hints on how to perform different levels of attacks -
 **Log into the Damn Vulnerable Web App Application**
 
 URL: http://student<1-20>.fastlylab.com
+
 Username: admin
-Password:
+
 
 
 The first time you login, you may be asked to setup the app. All you need to do is click on the Create/Reset Database button, then login again.
