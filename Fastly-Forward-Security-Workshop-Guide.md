@@ -111,31 +111,40 @@ What if this website had a large user base with thousands of users? The login fo
 Craft a SQL injection that will allow you to see all the users within the application.   
 
 <img width="886" alt="Untitled 9" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/f1ee31ec-7f58-42be-810d-a325eef5095d">   
+  
    
-**Answer: **Enter the following in the User ID Field: `%' or '1'='1 `    
+**Answer: **Enter the following in the User ID Field: `%' or '1'='1 `   
+
+This will create a SQL query in the backend that looks like the following:  
+
+`SELECT first_name, last_name FROM users WHERE user_id = '%' or '1'='1';  `  
 
 ## Local File inclusion   
 
-Click on the “File Inclusion” button and you will see the following page:   
+Click on the “File Inclusion” button and then the "**file1.php**" link you will see the following page:    
 
-<img width="1000" alt="Untitled 10" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/7403cd1b-31af-4075-ab5c-98988ac7ecf5">   
+<img width="1000" alt="Untitled 10" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/7403cd1b-31af-4075-ab5c-98988ac7ecf5">     
 
-Exercise:
-
-Can you find a way to be able to dump the /etc/passwd file?
+**Exercise:**  
 
 
+Can you find a way to be able to dump the /etc/passwd file?   
+
+**Hint:** the password file is located in the `../../../../../../etc/passwd` directory   
 
 
-Terraform Deployment
-Documentation
 
-Fastly Terraform Provider (for Edge, Compute and CDN deployments)
 
-https://registry.terraform.io/providers/fastly/fastly/latest/docs
-NGWAF (formerly Signal Sciences) Terraform Provider
+# Terraform Deployment
+## Documentation
 
-https://registry.terraform.io/providers/signalsciences/sigsci/latest/docs
+### Fastly Terraform Provider (for Edge, Compute and CDN deployments)   
+
+`https://registry.terraform.io/providers/fastly/fastly/latest/docs`    
+
+### NGWAF (formerly Signal Sciences) Terraform Provider   
+
+`https://registry.terraform.io/providers/signalsciences/sigsci/latest/docs`   
 
 
 Now that we have identified that our core enterprise application has some security vulnerabilities, its time now to provide some protection against these threats.
