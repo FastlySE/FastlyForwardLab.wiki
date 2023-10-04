@@ -1,0 +1,511 @@
+# Student: Fastly Forward Security Workshop
+
+90 Minute total session, 30 minute Hands On
+
+## Workshop Environment 
+**Attendee Equipment**
+
+**Laptop**
+**Terraform CLI installation** (also possible with Terraform Cloud)
+**OWASP Zap Installation** (Optional but highly preferred)
+
+**Base outline:**
+* Example Attack being allowed through using DVWA App
+* Automate the WAF policy with Terraform - using the Gold Standard TF Template
+* Re-send specific attack request to show it being blocked.
+* OWASP ZAP against the website to populate attacks (might use a different tool)
+* Reporting Discovery activity
+
+
+**Activity:**
+Example Attacks using the DVWA Web App
+
+If you want good guides or hints on how to perform different levels of attacks - see the following guides:
+
+> https://wiki.owasp.org/index.php/OWASP_Testing_Guide_v4_Table_of_Contents
+
+> https://bughacking.com/dvwa-ultimate-guide-first-steps-and-walkthrough
+
+**Log into the Damn Vulnerable Web App Application**
+
+URL: http://student<1-20>.fastlylab.com
+Username: admin
+Password:
+
+
+The first time you login, you may be asked to setup the app. All you need to do is click on the Create/Reset Database button, then login again.
+
+ 
+
+
+
+
+
+
+
+Click on “DVWA Security” and ensure it is set to Low
+
+Cross Site Scripting
+Perform a variety of Cross Site Scripting (XSS) Attacks:
+
+
+
+
+Exercise:
+
+Perform a cross site scripting attack that will make a popup appear every time someone visits the page that looks like the following:
+
+
+
+
+Notice what happens when you navigate away and return to the webpage? Think about how could this be used in a real world app.
+
+
+
+
+
+
+
+
+Command Injection
+Navigate to the Command Injection page:
+
+
+
+
+
+
+Enter an IP address into the form and confirm that it works:
+
+
+
+
+💡
+Now try to enter a Linux command and see if it works - for example: cat /etc/passwd
+
+
+Exercise:
+
+Perform a Command Injection Attack that will show the contents of passwd file or the hosts file?
+Can you perform an attack that will display the two files at the same time?
+
+
+
+
+
+
+
+Now that you are able to freely probe around the filesystem, perform a command injection attack that while tell you what type of linux release the website is running on - including the version.
+
+
+
+Exercise:
+
+What flavour of OS is the webserver running? 
+
+Rocky Linux?
+Ubuntu?
+Red Hat?
+Oracle Linux?
+
+
+
+SQL Injection
+
+
+Enter a number into the User ID: field and see if there is a corresponding user. Hint: Start small! 
+
+Try other numbers.
+
+
+
+What is this website had a large user base with thousands of users? The login form of this application has very poor input validation and can be exploited.
+
+
+
+Exercise:
+
+Craft a SQL injection that will allow you to see all the users within the application.
+
+
+
+
+
+
+Local File inclusion
+
+
+Click on the “File Inclusion” button and you will see the following page:
+
+
+
+
+Exercise:
+
+Can you find a way to be able to dump the /etc/passwd file?
+
+
+
+
+Terraform Deployment
+Documentation
+
+Fastly Terraform Provider (for Edge, Compute and CDN deployments)
+
+https://registry.terraform.io/providers/fastly/fastly/latest/docs
+NGWAF (formerly Signal Sciences) Terraform Provider
+
+https://registry.terraform.io/providers/signalsciences/sigsci/latest/docs
+
+
+Now that we have identified that our core enterprise application has some security vulnerabilities, its time now to provide some protection against these threats.
+
+Using Terraform, it is possible to deploy the WAF purely by code, and then apply and manage the WAF policy with it also. 
+
+
+
+In this exercise, the WAF has already been deployed and integrated into the Fastly Edge Cloud network - only there is no WAF policy installed. This is why the WAF was not blocking the different attacks against the DVWA website. We need to change this! 
+
+
+
+Using Terraform, you will go through the process of deploying the WAF policy from your laptop using the supplied WAF Policy.
+
+Terraform background
+https://developer.hashicorp.com/terraform/intro
+
+
+
+The core Terraform workflow consists of three stages:
+
+Write: You define resources, which may be across multiple cloud providers and services. For example, you might create a configuration to deploy an application on virtual machines in a Virtual Private Cloud (VPC) network with security groups and a load balancer.
+Plan: Terraform creates an execution plan describing the infrastructure it will create, update, or destroy based on the existing infrastructure and your configuration.
+Apply: On approval, Terraform performs the proposed operations in the correct order, respecting any resource dependencies. For example, if you update the properties of a VPC and change the number of virtual machines in that VPC, Terraform will recreate the VPC before scaling the virtual machines.
+
+
+
+Deploy Terraform Code to add attack protection within the Site:
+
+
+Each student will need to log into the Fastly NGWAF Console and generate an API Access Token for use with the Terraform code examples below.
+
+
+
+Login to the Fastly Next Gen WAF Console:
+
+URL: https://dashboard.signalsciences.net
+
+Username: student<1-20>@fastlylab.com
+
+Password: 
+
+
+
+Generate the API Access Token for use with Terraform by following the following guides: https://docs.fastly.com/en/ngwaf/using-our-api
+
+
+
+Call the API Token: techlab
+
+Create Terraform Files
+Create a directory for the NGWAF Terraform project called - WAF Policy.
+In the root of the directory, create a file called main.tf.
+Copy the contents of the WAF policy below and save the file.
+
+
+
+The terraform file utilises variables that need to be defined. We will do this in a variables file that resides in the same directory as the [main.tf](http://main.tf/) file.
+
+You can also do this in other ways, including command line options to the Terraform command, or as environment variables in the shell. In this exercise, we are going to create a file to store the environment variables.
+
+
+
+The Terraform files can be downloaded:
+
+https://github.com/FastlySE/FastlyForwardLab
+
+
+
+Deploy the WAF Policy
+
+
+Phase 1: Terraform Init
+The terraform init command initialises a working directory containing Terraform configuration files. This is the first command that should be run after writing a new Terraform configuration or cloning an existing one from version control. It is safe to run this command multiple times.
+
+
+
+
+Phase 2: Terraform Plan
+
+
+The terraform plan command creates an execution plan, which lets you preview the changes that Terraform plans to make to your infrastructure. By default, when Terraform creates a plan it:
+
+Reads the current state of any already-existing remote objects to make sure that the Terraform state is up-to-date.
+Compares the current configuration to the prior state and noting any differences.
+Proposes a set of change actions that should, if applied, make the remote objects match the configuration.
+
+
+
+Phase 3: Terraform Apply
+
+
+The terraform apply command executes the actions proposed in a Terraform plan.
+
+
+
+When you run terraform apply without passing a saved plan file, Terraform automatically creates a new execution plan as if you had run [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan), prompts you to approve that plan, and takes the indicated actions. You can use all of the [planning modes](https://developer.hashicorp.com/terraform/cli/commands/plan#planning-modes) and [planning options](https://developer.hashicorp.com/terraform/cli/commands/plan#planning-options) to customize how Terraform will create the plan.
+
+You can pass the -auto-approve option to instruct Terraform to apply the plan without asking for confirmation.
+
+You should also pass the -parallelism=1 option to instruct Terraform to ensure that the terraform file is processed in order.
+
+
+
+terraform apply -auto-approve -parallelism=1
+
+
+
+
+
+If the apply was successful, you should see the following:
+
+
+
+
+Verify the WAF policy has been created
+
+
+Assuming the Terraform apply command has executed without any errors, you will now be able to see that the WAF policy has been created within the NGWAF Console.
+
+
+
+When you log into the NGWAF Console using the credentials supplied above, you can navigate to the Rules → Site Rules Menu.
+
+You should be able to now see that there is two WAF rules in place - one for OWASP style core attack protection, and another for Anomaly style attacks (like Abnormal paths, Malformed Data, Invalid Encoding, etc)
+
+
+
+
+
+
+
+
+Send Attack Request after WAF protection has been applied
+
+
+Using the DVWA Website (studentx.fastlylab.com), repeat the same attacks that were used in the first exercise. You should be seeing that the behaviour has changed and the attacks will be blocked.
+
+
+
+By default, when NGWAF blocks an attack, it returns a HTTP 406 Error back to the browser. This can be customised to include a custom block page by the Fastly Edge network - but if you see an error like below, then don’t be alarmed. As we can see its returning an HTTP 406 response.
+
+
+
+
+In the lab exercise, you should be seeing the following (very basic!) custom block page for any attacks that have been blocked:
+
+
+
+
+
+
+
+
+You can use tools like OWASP Zap to launch additional attacks against the DVWA Website. This will provide plenty of attacks to help view the logging and reporting information if time allows:
+
+OWASP Zap
+
+
+OWASP Zap is a great tool that will allow you to not only crawl through a website directory structure and web pages, but also test for vulnerabilities like XSS and SQLi.
+
+Its also a great way to populate the graphs and events within the WAF - which allows you to investigate the capabilities of the reporting for NGWAF.
+
+
+
+To download OWASP ZAP, follow the link below:
+
+
+
+ZAP – Download
+The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
+https://www.zaproxy.org/download/
+
+
+There is also a headless Docker version you could install if you have Docker installed on your laptop.
+
+
+
+Docker installation if preferred:
+
+ZAP – ZAP Docker User Guide
+The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
+https://www.zaproxy.org/docs/docker/about/
+
+
+When you first start OWASP Zap, you will be asked whether you want to have the session persist - for this exercise its ok to keep the default of No.
+
+
+
+
+
+
+
+
+To launch a default attack, its just a matter of putting in the URL and clicking on attack. It will be enough to populate the WAF logs and Dashboards.
+
+
+
+
+
+
+You can also customise the policy that OWASP Zap will use to attack a website by right clicking on the “Default Context” and selecting “Active Scan”.
+
+
+
+
+
+
+When you start scanning/attacking a website, you will see the progress at the bottom. You can select the “Show Scan Progress” button (where the red arrow is pointing to) to see more details.
+
+Press the Square next to it to stop the active scan in progress.
+
+
+
+
+Reporting/Rule Tuning
+
+
+When you start attacking the website, NGWAF will provide visibility into those attacks via the built in Dashboards, The Signals Dashboard, as well as the raw request logs.
+
+
+
+Workspace Dashboard:
+
+
+
+
+
+
+When you click on the “Quick Look” button, you will be able to drill into the timeline of the different attack types, and also be able to view the actual attack request directly from this screen (spoiler alert for the attack exercise at the start!):
+
+
+
+
+If you want to view the complete information of the attack request, select “View Request Detail” to the left of the request summary. This will bring you into the Request View where you can see all the necessary details needed to investigate an attack, including:
+
+Remote Client details
+Request Details (like path, hostname, etc)
+Request Headers
+Response Headers
+Response Details (like HTTP Response Codes)
+Signal Information
+
+
+
+
+
+Investigate an attack payload generated from the command injection attack exercise. 
+
+Which section shows the payload that actually triggered the attack?
+
+
+
+Consolidation of Attack Events
+
+
+Nobody wants to spend hours on trying to piece together all the elements of an attack - including when the attack started, what attacks the IP address had launched, and what are the targets of the attack. Luckily, NGWAF can do this for you! 
+
+
+
+The WAF policy deployed into the workshop environment via Terraform installs an Alert policy which defines a threshold of attacks (checkout the menu Rules→Site Alerts  to see what it look like). 
+
+
+
+When the attack gets close to the threshold level defined in the alert, the IP address gets marked as suspicious and NGWAF starts tracking it. You will then be able to see the timeline of the attack from within the Monitor→Events menu.
+
+
+
+
+
+
+Signals Dashboard
+
+
+Fastly is built upon the concept of Signals which is essentially a way to tag different types of traffic. There are built in Attack Signals used for OWASP style attacks that are used in place of more complex WAF rules that legacy WAF’s currently use. 
+
+Attack signals are labels that describe malicious requests that contain attack payloads designed to hack, destroy, disable, steal, gain unauthorised access, and otherwise take harmful actions.
+
+
+
+Navigate to the Monitor→Signals Dashboard Menu and view the traffic that has been tagged with different attack signals. (If you dont see any, then be sure to run OWASP Zap against your website, or run through the DVWA attack exercises again).
+
+Also, but sure to increase the timeframe on the top right to longer than the default of 1 hour.
+
+
+
+
+
+
+If you select a signal that has some activity, it will then drill into that information further and allow you to use the timeline graph, and also more details on the top Targets, IPs, etc.
+
+
+
+
+
+
+Custom Signals
+
+The administrator also has the ability to create custom signals - which allows an admin to be able to tag any type of traffic and give it a custom signal label. That custom signal can then be used for reporting (like the signals dashboard), in custom rules, and in alerts and thresholds.
+
+A common use for a custom rule would be if an application owner wanted to understand how much traffic specific areas of the website gets. You can create a custom signal to tag any traffic that reaches that location.
+
+
+
+Exercise: Create a custom signal to tag anytime someone goes to change the password of the DVWA app (which in this app is done via the CSRF Attack Section).
+
+http://studentx.fastlylab.com/vulnerabilities/csrf/
+
+
+
+To create a custom WAF rule do the following:
+
+Navigate to Rules→Site Rules
+Click “Add Site Rule”
+Complete the Rule conditions to tag the right path
+Instead of the default action of Block, click on “Add Signal”
+
+Create a relevant signal name of your choice 
+Add a description to the rule
+Click “Create site rule”
+
+
+Navigate to the are of the DVWA website that you created for the rule and refresh it a few times to add data (or navigate away and come back to it)
+
+Investigate the activity that has been tagged by the cusom signal in the Signal Dashboard, and also in the Requests Menu in the main areas.
+
+ 
+
+
+
+
+Feel free to investigate the other areas of the NGWAF Console.
+
+I hope you enjoyed your time during this workshop!
+
+
+
+Optional Exercise
+If you have gone through all the exercises and have loads of time left and wondering what to do - then I have a bonus exercise! 
+
+
+
+In the presentation portion of the workshop, I walked through some of the findings of the Network Learning Exchange (NLX) Threat Intelligence. We can leverage this threat intel stream within the Fastly NGWAF WAF Policy by leveraging the “SigSci IP” signal.
+
+
+
+Create a custom rule - either via Terraform or via the GUI to leverage that signal. Also include other Threat Intel signals available by adding the additional signals of “Malicious IP” and “Tor”.
+
+Ensure the rule is set to blocking! 
+
+
+
+Thank you!Welcome to the FastlyForwardLab wiki!
