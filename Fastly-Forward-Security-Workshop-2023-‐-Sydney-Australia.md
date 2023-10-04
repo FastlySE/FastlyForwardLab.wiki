@@ -345,86 +345,63 @@ When the attack gets close to the threshold level defined in the alert, the IP a
 
 Fastly is built upon the concept of Signals which is essentially a way to tag different types of traffic. There are built in Attack Signals used for OWASP style attacks that are used in place of more complex WAF rules that legacy WAF’s currently use. 
 
-Attack signals are labels that describe malicious requests that contain attack payloads designed to hack, destroy, disable, steal, gain unauthorised access, and otherwise take harmful actions.
+Attack signals are labels that describe malicious requests that contain attack payloads designed to hack, destroy, disable, steal, gain unauthorised access, and otherwise take harmful actions.  
+
+Navigate to the **Monitor→Signals Dashboard** Menu and view the traffic that has been tagged with different attack signals. (If you dont see any, then be sure to run OWASP Zap against your website, or run through the DVWA attack exercises again).   
+
+Also, but sure to increase the timeframe on the top right to longer than the default of 1 hour.   
+
+<img width="1055" alt="Untitled 30" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/cea6f5e7-1ae8-4b75-9369-f07c3f5eebe8">   
+
+If you select a signal that has some activity, it will then drill into that information further and allow you to use the timeline graph, and also more details on the top Targets, IPs, etc.   
 
 
-
-Navigate to the Monitor→Signals Dashboard Menu and view the traffic that has been tagged with different attack signals. (If you dont see any, then be sure to run OWASP Zap against your website, or run through the DVWA attack exercises again).
-
-Also, but sure to increase the timeframe on the top right to longer than the default of 1 hour.
+<img width="1434" alt="Untitled 31" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/b23a8489-28eb-404f-9fd3-2995e7fc9d67">   
 
 
+### Custom Signals   
 
+The administrator also has the ability to create custom signals - which allows an admin to be able to tag any type of traffic and give it a custom signal label. That custom signal can then be used for reporting (like the signals dashboard), in custom rules, and in alerts and thresholds.   
 
+A common use for a custom rule would be if an application owner wanted to understand how much traffic specific areas of the website gets. You can create a custom signal to tag any traffic that reaches that location.   
 
-
-If you select a signal that has some activity, it will then drill into that information further and allow you to use the timeline graph, and also more details on the top Targets, IPs, etc.
-
-
-
-
-
-
-Custom Signals
-
-The administrator also has the ability to create custom signals - which allows an admin to be able to tag any type of traffic and give it a custom signal label. That custom signal can then be used for reporting (like the signals dashboard), in custom rules, and in alerts and thresholds.
-
-A common use for a custom rule would be if an application owner wanted to understand how much traffic specific areas of the website gets. You can create a custom signal to tag any traffic that reaches that location.
-
-
-
-Exercise: Create a custom signal to tag anytime someone goes to change the password of the DVWA app (which in this app is done via the CSRF Attack Section).
-
-http://studentx.fastlylab.com/vulnerabilities/csrf/
-
-
+**Exercise: ** Create a custom signal to tag anytime someone goes to change the password of the DVWA app (which in this app is done via the CSRF Attack Section) - http://studentx.fastlylab.com/vulnerabilities/csrf/   
 
 To create a custom WAF rule do the following:
 
-Navigate to Rules→Site Rules
-Click “Add Site Rule”
-Complete the Rule conditions to tag the right path
-Instead of the default action of Block, click on “Add Signal”
-
-Create a relevant signal name of your choice 
-Add a description to the rule
-Click “Create site rule”
-
-
-Navigate to the are of the DVWA website that you created for the rule and refresh it a few times to add data (or navigate away and come back to it)
-
-Investigate the activity that has been tagged by the cusom signal in the Signal Dashboard, and also in the Requests Menu in the main areas.
-
- 
+* Navigate to **Rules→Site Rules**
+* Click “Add Site Rule”
+* Complete the Rule conditions to tag the right path
+* Instead of the default action of Block, click on “Add Signal”
+* Create a relevant signal name of your choice 
+* Add a description to the rule
+* Click “Create site rule”
 
 
+Navigate to the are of the DVWA website that you created for the rule and refresh it a few times to add data (or navigate away and come back to it). 
+
+Investigate the activity that has been tagged by the custom signal in the Signal Dashboard, and also in the Requests Menu in the main areas.  
 
 
-Feel free to investigate the other areas of the NGWAF Console.
+**Feel free to investigate the other areas of the NGWAF Console.**
 
-I hope you enjoyed your time during this workshop!
-
-
-
-Optional Exercise
-If you have gone through all the exercises and have loads of time left and wondering what to do - then I have a bonus exercise! 
+# I hope you enjoyed your time during this workshop!
 
 
+**Optional Exercise**
+If you have gone through all the exercises and have loads of time left and wondering what to do - then I have a bonus exercise!  
 
-In the presentation portion of the workshop, I walked through some of the findings of the Network Learning Exchange (NLX) Threat Intelligence. We can leverage this threat intel stream within the Fastly NGWAF WAF Policy by leveraging the “SigSci IP” signal.
+In the presentation portion of the workshop, I walked through some of the findings of the Network Learning Exchange (NLX) Threat Intelligence. We can leverage this threat intel stream within the Fastly NGWAF WAF Policy by leveraging the “SigSci IP” signal.   
 
-
-
-Create a custom rule - either via Terraform or via the GUI to leverage that signal. Also include other Threat Intel signals available by adding the additional signals of “Malicious IP” and “Tor”.
+Create a custom rule - either via Terraform or via the GUI to leverage that signal. Also include other Threat Intel signals available by adding the additional signals of “Malicious IP” and “Tor”.   
 
 Ensure the rule is set to blocking! 
 
+Thank you!
 
+# Appendix
 
-Thank you!Welcome to the FastlyForwardLab wiki!
-
-
-OWASP Zap
+# OWASP Zap
 
 
 OWASP Zap is a great tool that will allow you to not only crawl through a website directory structure and web pages, but also test for vulnerabilities like XSS and SQLi.
