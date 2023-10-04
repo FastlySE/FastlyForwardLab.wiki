@@ -178,24 +178,24 @@ Each student will need to log into the Fastly NGWAF Console and generate an API 
 **Login to the Fastly Next Gen WAF Console:**
 
 **URL:** https://dashboard.signalsciences.net
-
 **Username:** student<1-20>@fastlylab.com
+**Password:** (see instructor).  
 
-**Password:** (see instructor). 
+Generate the API Access Token for use with Terraform by following the following guides:   
+https://docs.fastly.com/en/ngwaf/using-our-api   
 
+<img width="518" alt="Untitled 13" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/70b6b63f-0eec-4c40-83c9-ecaf784b8d70">   
 
-Generate the API Access Token for use with Terraform by following the following guides: https://docs.fastly.com/en/ngwaf/using-our-api
+Call the API Token: TechLab   
 
+### Create Terraform Files   
 
+- Create a directory for the NGWAF Terraform project called - WAF Policy.
+- In the root of the directory, create a file called main.tf.
+- Copy the contents of the WAF policy in the github repo (or download it) and save the file.  
 
-Call the API Token: techlab
-
-Create Terraform Files
-Create a directory for the NGWAF Terraform project called - WAF Policy.
-In the root of the directory, create a file called main.tf.
-Copy the contents of the WAF policy below and save the file.
-
-
+The Terraform files can be downloaded:
+https://github.com/FastlySE/FastlyForwardLab   
 
 The terraform file utilises variables that need to be defined. We will do this in a variables file that resides in the same directory as the [main.tf](http://main.tf/) file.
 
@@ -203,9 +203,7 @@ You can also do this in other ways, including command line options to the Terraf
 
 
 
-The Terraform files can be downloaded:
 
-https://github.com/FastlySE/FastlyForwardLab
 
 
 
