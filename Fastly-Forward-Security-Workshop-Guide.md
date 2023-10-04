@@ -36,11 +36,7 @@ Password:
 The first time you login, you may be asked to setup the app. All you need to do is click on the Create/Reset Database button, then login again.
 
  
-
-
-
-
-
+<img width="175" alt="Untitled" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/cd4c18a0-efa6-4769-aec3-3f875dc51aa9">
 
 
 Click on “DVWA Security” and ensure it is set to Low
