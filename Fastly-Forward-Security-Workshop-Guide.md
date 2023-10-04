@@ -37,105 +37,88 @@ Username: admin
 The first time you login, you may be asked to setup the app. All you need to do is click on the Create/Reset Database button, then login again.
 
  
-<img width="175" alt="Untitled" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/cd4c18a0-efa6-4769-aec3-3f875dc51aa9">
+<img width="175" alt="Untitled" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/cd4c18a0-efa6-4769-aec3-3f875dc51aa9">. 
+
+<img width="900" alt="Untitled 1" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/9dd1f2c2-0cba-49bb-9d22-47c13e6fc91b">
 
 
 Click on “DVWA Security” and ensure it is set to Low
 
-Cross Site Scripting
-Perform a variety of Cross Site Scripting (XSS) Attacks:
+## **Cross Site Scripting**
+### Perform a variety of Cross Site Scripting (XSS) Attacks:    
+<img width="893" alt="Untitled 2" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/2a79661a-9e50-4962-9c93-1d82a55045cb">.  
+
+**Exercise:**
+
+Perform a cross site scripting attack that will make a popup appear every time someone visits the page that looks like the following:  
+
+<img width="885" alt="Untitled 4" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/cb79e9a2-919b-4176-af2f-92802261d351">  
+
+Notice what happens when you navigate away and return to the webpage? Think about how could this be used in a real world app (the script being executed in the context of the user thats logged in). 
+
+## Command Injection  
+
+Navigate to the Command Injection page:  
+
+<img width="884" alt="Untitled 5" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/01e4b29b-f916-4765-af8d-2d10c16ac5c2">  
+
+Enter an IP address into the form and confirm that it works:  
+
+<img width="887" alt="Untitled 6" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/a4c76285-05e2-46a0-8927-838096e2e4cf"> 
+ 
+Now try to enter a Linux command and see if it works - for example: cat /etc/passwd  
 
 
-
-
-Exercise:
-
-Perform a cross site scripting attack that will make a popup appear every time someone visits the page that looks like the following:
-
-
-
-
-Notice what happens when you navigate away and return to the webpage? Think about how could this be used in a real world app.
-
-
-
-
-
-
-
-
-Command Injection
-Navigate to the Command Injection page:
-
-
-
-
-
-
-Enter an IP address into the form and confirm that it works:
-
-
-
-
-💡
-Now try to enter a Linux command and see if it works - for example: cat /etc/passwd
-
-
-Exercise:
-
+**Exercise:**   
 Perform a Command Injection Attack that will show the contents of passwd file or the hosts file?
-Can you perform an attack that will display the two files at the same time?
+Can you perform an attack that will display the two files at the same time?  
 
+**Answer:** Try to append a command after the IP address: **8.8.8.8; cat /etc/passwd** 
 
+ 
+<img width="887" alt="Untitled 7" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/09cfd6e7-e38a-4622-922a-34d733c2cd47"> 
+ 
+  
+Now that you are able to freely probe around the filesystem, perform a command injection attack that while tell you what type of linux release the website is running on - including the version. Use this technique to find any other interesting information.  
 
-
-
-
-
-Now that you are able to freely probe around the filesystem, perform a command injection attack that while tell you what type of linux release the website is running on - including the version.
-
-
-
-Exercise:
+**Exercise:**   
 
 What flavour of OS is the webserver running? 
 
-Rocky Linux?
-Ubuntu?
-Red Hat?
-Oracle Linux?
+**Hint**: Linux has a file in the /etc directory that can display the OS Release information.  
+
+* Rocky Linux?
+* Ubuntu?
+* Red Hat?
+* Oracle Linux?  
 
 
 
-SQL Injection
+## SQL Injection   
+
+**Exercise:**   
+Enter a number into the User ID: field and see if there is a corresponding user.   
+**Hint:** Start small!   
+
+**Answer:** Enter a User ID of 1 in the “User ID” field. Now enter other numbers  and experiment.   
+Try other numbers.  
+
+What if this website had a large user base with thousands of users? The login form of this application has very poor input validation and can be exploited.  
 
 
-Enter a number into the User ID: field and see if there is a corresponding user. Hint: Start small! 
+**Exercise:**   
 
-Try other numbers.
+Craft a SQL injection that will allow you to see all the users within the application.   
 
+<img width="886" alt="Untitled 9" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/f1ee31ec-7f58-42be-810d-a325eef5095d">   
+   
+**Answer: **Enter the following in the User ID Field: `%' or '1'='1 `    
 
+## Local File inclusion   
 
-What is this website had a large user base with thousands of users? The login form of this application has very poor input validation and can be exploited.
+Click on the “File Inclusion” button and you will see the following page:   
 
-
-
-Exercise:
-
-Craft a SQL injection that will allow you to see all the users within the application.
-
-
-
-
-
-
-Local File inclusion
-
-
-Click on the “File Inclusion” button and you will see the following page:
-
-
-
+<img width="1000" alt="Untitled 10" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/7403cd1b-31af-4075-ab5c-98988ac7ecf5">   
 
 Exercise:
 
