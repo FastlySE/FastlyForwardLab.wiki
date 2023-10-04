@@ -324,31 +324,23 @@ If you want to view the complete information of the attack request, select “Vi
 <img width="1453" alt="Untitled 28" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/aed39514-760f-447a-9066-774115fb6a99">      
 
 
-Investigate an attack payload generated from the command injection attack exercise. 
+**Exercise:** Investigate an attack payload generated from the command injection attack exercise.   
 
-Which section shows the payload that actually triggered the attack?
+Which section shows the payload that actually triggered the attack?   
 
-
-
-Consolidation of Attack Events
+### Consolidation of Attack Events    
 
 
-Nobody wants to spend hours on trying to piece together all the elements of an attack - including when the attack started, what attacks the IP address had launched, and what are the targets of the attack. Luckily, NGWAF can do this for you! 
+Nobody wants to spend hours on trying to piece together all the elements of an attack - including when the attack started, what attacks the IP address had launched, and what are the targets of the attack. Luckily, NGWAF can do this for you!   
+
+The WAF policy deployed into the workshop environment via Terraform installs an Alert policy which defines a threshold of attacks (checkout the menu **Rules→Site Alerts**  to see what it look like). 
+
+When the attack gets close to the threshold level defined in the alert, the IP address gets marked as suspicious and NGWAF starts tracking it. You will then be able to see the timeline of the attack from within the **Monitor→Events** menu.   
+
+<img width="1127" alt="events" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/2ea85780-4976-4fb9-96e1-925a9800f8ac">   
 
 
-
-The WAF policy deployed into the workshop environment via Terraform installs an Alert policy which defines a threshold of attacks (checkout the menu Rules→Site Alerts  to see what it look like). 
-
-
-
-When the attack gets close to the threshold level defined in the alert, the IP address gets marked as suspicious and NGWAF starts tracking it. You will then be able to see the timeline of the attack from within the Monitor→Events menu.
-
-
-
-
-
-
-Signals Dashboard
+### Signals Dashboard
 
 
 Fastly is built upon the concept of Signals which is essentially a way to tag different types of traffic. There are built in Attack Signals used for OWASP style attacks that are used in place of more complex WAF rules that legacy WAF’s currently use. 
