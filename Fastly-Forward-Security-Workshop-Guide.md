@@ -291,46 +291,37 @@ In the lab exercise, you should be seeing the following (very basic!) custom blo
 <img width="646" alt="Untitled 20" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/413da107-fcff-48c9-92a6-573043e409f9">   
 
 
+You can use tools like OWASP Zap to launch additional attacks against the DVWA Website. This will provide plenty of attacks to help view the logging and reporting information if time allows. Please see the Appendix for more information on using OWASP Zap.    
+
+# WAF Reporting and Rule Tuning  
+
+
+When you start attacking the website, NGWAF will provide visibility into those attacks via the built in Dashboards, The Signals Dashboard, as well as the raw request logs.   
+
+### Workspace Dashboard:  
 
 
 
-You can use tools like OWASP Zap to launch additional attacks against the DVWA Website. This will provide plenty of attacks to help view the logging and reporting information if time allows. Please see the Appendix for more information on using OWASP Zap.
+<img width="855" alt="Dashboard" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/546a8516-962f-4f1f-92ce-aa2ee5ae32a3">   
 
 
+When you click on the “Quick Look” button, you will be able to drill into the timeline of the different attack types, and also be able to view the actual attack request directly from this screen (**spoiler alert** for the attack exercise at the start!):   
 
 
+<img width="1406" alt="Untitled 27" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/6461c4a2-9a7f-409a-8d26-51f5abdf65c7">   
 
 
-Reporting/Rule Tuning
+If you want to view the complete information of the attack request, select “View Request Detail” to the left of the request summary. This will bring you into the Request View where you can see all the necessary details needed to investigate an attack, including:   
+
+* Remote Client details
+* Request Details (like path, hostname, etc)
+* Request Headers
+* Response Headers
+* Response Details (like HTTP Response Codes)
+* Signal Information
 
 
-When you start attacking the website, NGWAF will provide visibility into those attacks via the built in Dashboards, The Signals Dashboard, as well as the raw request logs.
-
-
-
-Workspace Dashboard:
-
-
-
-
-
-
-When you click on the “Quick Look” button, you will be able to drill into the timeline of the different attack types, and also be able to view the actual attack request directly from this screen (spoiler alert for the attack exercise at the start!):
-
-
-
-
-If you want to view the complete information of the attack request, select “View Request Detail” to the left of the request summary. This will bring you into the Request View where you can see all the necessary details needed to investigate an attack, including:
-
-Remote Client details
-Request Details (like path, hostname, etc)
-Request Headers
-Response Headers
-Response Details (like HTTP Response Codes)
-Signal Information
-
-
-
+<img width="1453" alt="Untitled 28" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/aed39514-760f-447a-9066-774115fb6a99">      
 
 
 Investigate an attack payload generated from the command injection attack exercise. 
