@@ -197,37 +197,46 @@ Call the API Token: TechLab
 The Terraform files can be downloaded:
 https://github.com/FastlySE/FastlyForwardLab   
 
-The terraform file utilises variables that need to be defined. We will do this in a variables file that resides in the same directory as the [main.tf](http://main.tf/) file.
+The main terraform code utilises variables that need to be defined. We will do this in a variables file that resides in the same directory as the **main.tf** file.   
 
-You can also do this in other ways, including command line options to the Terraform command, or as environment variables in the shell. In this exercise, we are going to create a file to store the environment variables.
+You can also do this in other ways, including command line options to the Terraform command, or as environment variables in the shell. In this exercise, we are going to create a file to store the environment variables but feel free to use environment variables also.   
 
+**Environment Variables Example**  
 
+`export NGWAF_CORP="fastlyforward"`  
 
+`export NGWAF_SITE="studentX"`  
 
+`export NGWAF_EMAIL="student<1-20>@fastlylab.com"`  
 
-
-
-Deploy the WAF Policy
-
-
-Phase 1: Terraform Init
-The terraform init command initialises a working directory containing Terraform configuration files. This is the first command that should be run after writing a new Terraform configuration or cloning an existing one from version control. It is safe to run this command multiple times.
+`export NGWAF_TOKEN=""`  
 
 
+## Deploy the WAF Policy   
+
+**Phase 1:** Terraform Init  
+
+The `terraform init` command initialises a working directory containing Terraform configuration files. This is the first command that should be run after writing a new Terraform configuration or cloning an existing one from version control. It is safe to run this command multiple times.  
+
+<img width="685" alt="Untitled 14" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/e61c4361-0fc5-46a4-bf81-dcd539de67ac">   
 
 
-Phase 2: Terraform Plan
+**Phase 2:** Terraform Plan   
 
+The `terraform plan` command creates an execution plan, which lets you preview the changes that Terraform plans to make to your infrastructure. 
 
-The terraform plan command creates an execution plan, which lets you preview the changes that Terraform plans to make to your infrastructure. By default, when Terraform creates a plan it:
+By default, when Terraform creates a plan it:
 
-Reads the current state of any already-existing remote objects to make sure that the Terraform state is up-to-date.
-Compares the current configuration to the prior state and noting any differences.
-Proposes a set of change actions that should, if applied, make the remote objects match the configuration.
+* **Reads** the current state of any already-existing remote objects to make sure that the Terraform state is up-to-date.  
 
+* **Compares** the current configuration to the prior state and noting any differences.  
 
+* **Proposes** a set of change actions that should, if applied, make the remote objects match the configuration.  
 
-Phase 3: Terraform Apply
+<img width="976" alt="Untitled 15" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/fd08c259-8a7b-4486-a2f1-a54f9cacaab9">   
+
+**Phase 3:** Terraform Apply   
+
 
 
 The terraform apply command executes the actions proposed in a Terraform plan.
