@@ -132,61 +132,56 @@ Can you find a way to be able to dump the /etc/passwd file?
 
 **Hint:** the password file is located in the `../../../../../../etc/passwd` directory   
 
-
+<img width="1154" alt="Untitled 11" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/83f86e1f-d781-49c9-b9aa-3195ad3e5ffd">   
 
 
 # Terraform Deployment
 ## Documentation
 
-### Fastly Terraform Provider (for Edge, Compute and CDN deployments)   
+**Fastly Terraform Provider (for Edge, Compute and CDN deployments) **  
 
 `https://registry.terraform.io/providers/fastly/fastly/latest/docs`    
 
-### NGWAF (formerly Signal Sciences) Terraform Provider   
+**NGWAF (formerly Signal Sciences) Terraform Provider **  
 
 `https://registry.terraform.io/providers/signalsciences/sigsci/latest/docs`   
 
+**Using the Terraform to deploy protection to the application**   
 
 Now that we have identified that our core enterprise application has some security vulnerabilities, its time now to provide some protection against these threats.
 
-Using Terraform, it is possible to deploy the WAF purely by code, and then apply and manage the WAF policy with it also. 
+Using Terraform, it is possible to deploy the WAF purely by code, and then apply and manage the WAF policy with it also.   
 
-
-
-In this exercise, the WAF has already been deployed and integrated into the Fastly Edge Cloud network - only there is no WAF policy installed. This is why the WAF was not blocking the different attacks against the DVWA website. We need to change this! 
-
-
+In this exercise, the WAF has already been deployed and integrated into the Fastly Edge Cloud network - only there is no WAF policy installed. This is why the WAF was not blocking the different attacks against the DVWA website. **We need to change this! **  
 
 Using Terraform, you will go through the process of deploying the WAF policy from your laptop using the supplied WAF Policy.
 
-Terraform background
-https://developer.hashicorp.com/terraform/intro
+### Terraform background
+A handdy Intro guide to Terraform is here: `https://developer.hashicorp.com/terraform/intro` but dont worry - this guide will provide enough information to do the exercises.  
+
+**The core Terraform workflow consists of three stages:**
+
+* **Write:** You define resources, which may be across multiple cloud providers and services. For example, you might create a configuration to deploy an application on virtual machines in a Virtual Private Cloud (VPC) network with security groups and a load balancer.  
+
+* **Plan:** Terraform creates an execution plan describing the infrastructure it will create, update, or destroy based on the existing infrastructure and your configuration.  
+
+* **Apply:** On approval, Terraform performs the proposed operations in the correct order, respecting any resource dependencies. For example, if you update the properties of a VPC and change the number of virtual machines in that VPC, Terraform will recreate the VPC before scaling the virtual machines.  
+ 
+![Untitled 12](https://github.com/FastlySE/FastlyForwardLab/assets/113071464/0697f1a0-7791-4a24-bd96-17924b41caea)   
 
 
-
-The core Terraform workflow consists of three stages:
-
-Write: You define resources, which may be across multiple cloud providers and services. For example, you might create a configuration to deploy an application on virtual machines in a Virtual Private Cloud (VPC) network with security groups and a load balancer.
-Plan: Terraform creates an execution plan describing the infrastructure it will create, update, or destroy based on the existing infrastructure and your configuration.
-Apply: On approval, Terraform performs the proposed operations in the correct order, respecting any resource dependencies. For example, if you update the properties of a VPC and change the number of virtual machines in that VPC, Terraform will recreate the VPC before scaling the virtual machines.
+## Deploy Terraform Code to add attack protection within the Site:   
 
 
+Each student will need to log into the Fastly NGWAF Console and generate an API Access Token for use with the Terraform code examples below.   
 
-Deploy Terraform Code to add attack protection within the Site:
+**Login to the Fastly Next Gen WAF Console:**
 
+**URL:** https://dashboard.signalsciences.net
 
-Each student will need to log into the Fastly NGWAF Console and generate an API Access Token for use with the Terraform code examples below.
+**Username:** student<1-20>@fastlylab.com
 
-
-
-Login to the Fastly Next Gen WAF Console:
-
-URL: https://dashboard.signalsciences.net
-
-Username: student<1-20>@fastlylab.com
-
-Password: 
-
+**Password:** (see instructor). 
 
 
 Generate the API Access Token for use with Terraform by following the following guides: https://docs.fastly.com/en/ngwaf/using-our-api
