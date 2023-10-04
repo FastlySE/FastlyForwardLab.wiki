@@ -294,67 +294,9 @@ In the lab exercise, you should be seeing the following (very basic!) custom blo
 
 
 
+You can use tools like OWASP Zap to launch additional attacks against the DVWA Website. This will provide plenty of attacks to help view the logging and reporting information if time allows. Please see the Appendix for more information on using OWASP Zap.
 
 
-
-
-You can use tools like OWASP Zap to launch additional attacks against the DVWA Website. This will provide plenty of attacks to help view the logging and reporting information if time allows:
-
-OWASP Zap
-
-
-OWASP Zap is a great tool that will allow you to not only crawl through a website directory structure and web pages, but also test for vulnerabilities like XSS and SQLi.
-
-Its also a great way to populate the graphs and events within the WAF - which allows you to investigate the capabilities of the reporting for NGWAF.
-
-
-
-To download OWASP ZAP, follow the link below:
-
-
-
-ZAP – Download
-The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
-https://www.zaproxy.org/download/
-
-
-There is also a headless Docker version you could install if you have Docker installed on your laptop.
-
-
-
-Docker installation if preferred:
-
-ZAP – ZAP Docker User Guide
-The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
-https://www.zaproxy.org/docs/docker/about/
-
-
-When you first start OWASP Zap, you will be asked whether you want to have the session persist - for this exercise its ok to keep the default of No.
-
-
-
-
-
-
-
-
-To launch a default attack, its just a matter of putting in the URL and clicking on attack. It will be enough to populate the WAF logs and Dashboards.
-
-
-
-
-
-
-You can also customise the policy that OWASP Zap will use to attack a website by right clicking on the “Default Context” and selecting “Active Scan”.
-
-
-
-
-
-
-When you start scanning/attacking a website, you will see the progress at the bottom. You can select the “Show Scan Progress” button (where the red arrow is pointing to) to see more details.
-
-Press the Square next to it to stop the active scan in progress.
 
 
 
@@ -497,3 +439,62 @@ Ensure the rule is set to blocking!
 
 
 Thank you!Welcome to the FastlyForwardLab wiki!
+
+
+OWASP Zap
+
+
+OWASP Zap is a great tool that will allow you to not only crawl through a website directory structure and web pages, but also test for vulnerabilities like XSS and SQLi.
+
+Its also a great way to populate the graphs and events within the WAF - which allows you to investigate the capabilities of the reporting for NGWAF.
+
+
+
+To download OWASP ZAP, follow the link below:
+
+
+
+ZAP – Download
+The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
+https://www.zaproxy.org/download/
+
+
+There is also a headless Docker version you could install if you have Docker installed on your laptop.
+
+
+
+Docker installation if preferred:
+
+ZAP – ZAP Docker User Guide
+The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
+https://www.zaproxy.org/docs/docker/about/
+
+
+When you first start OWASP Zap, you will be asked whether you want to have the session persist - for this exercise its ok to keep the default of No.
+
+
+
+
+
+
+
+
+To launch a default attack, its just a matter of putting in the URL and clicking on attack. It will be enough to populate the WAF logs and Dashboards.
+
+
+
+
+
+
+You can also customise the policy that OWASP Zap will use to attack a website by right clicking on the “Default Context” and selecting “Active Scan”.
+
+
+
+
+
+
+When you start scanning/attacking a website, you will see the progress at the bottom. You can select the “Show Scan Progress” button (where the red arrow is pointing to) to see more details.
+
+Press the Square next to it to stop the active scan in progress.
+
+
