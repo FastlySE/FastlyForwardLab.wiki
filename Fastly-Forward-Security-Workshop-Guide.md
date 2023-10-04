@@ -220,6 +220,7 @@ The `terraform init` command initialises a working directory containing Terrafor
 
 <img width="685" alt="Untitled 14" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/e61c4361-0fc5-46a4-bf81-dcd539de67ac">   
 
+   
 
 **Phase 2:** Terraform Plan   
 
@@ -235,31 +236,30 @@ By default, when Terraform creates a plan it:
 
 <img width="976" alt="Untitled 15" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/fd08c259-8a7b-4486-a2f1-a54f9cacaab9">   
 
+   
 **Phase 3:** Terraform Apply   
 
+The `terraform apply` command executes the actions proposed in a Terraform plan.      
+
+When you run terraform apply without passing a saved plan file, Terraform automatically creates a new execution plan as if you had run [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan), prompts you to approve that plan, and takes the indicated actions.   
+
+You can use all of the [planning modes](https://developer.hashicorp.com/terraform/cli/commands/plan#planning-modes) and [planning options](https://developer.hashicorp.com/terraform/cli/commands/plan#planning-options) to customize how Terraform will create the plan.  
 
 
-The terraform apply command executes the actions proposed in a Terraform plan.
+You can pass the **-auto-approve** option to instruct Terraform to apply the plan without asking for confirmation.
 
+You can also pass the -parallelism=1 option to instruct Terraform to ensure that the terraform limits the concurrent operations to only 1 - the default is 10.)   
 
+Apply the Terraform config using the command: `terraform apply -auto-approve -parallelism=1`   
 
-When you run terraform apply without passing a saved plan file, Terraform automatically creates a new execution plan as if you had run [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan), prompts you to approve that plan, and takes the indicated actions. You can use all of the [planning modes](https://developer.hashicorp.com/terraform/cli/commands/plan#planning-modes) and [planning options](https://developer.hashicorp.com/terraform/cli/commands/plan#planning-options) to customize how Terraform will create the plan.
-
-You can pass the -auto-approve option to instruct Terraform to apply the plan without asking for confirmation.
-
-You should also pass the -parallelism=1 option to instruct Terraform to ensure that the terraform file is processed in order.
-
-
-
-terraform apply -auto-approve -parallelism=1
-
-
+<img width="984" alt="Untitled 16" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/4a4baeb0-152c-4e96-a62d-025f36669a96">   
 
 
 
-If the apply was successful, you should see the following:
+If the apply was successful, you should see the following:    
 
 
+<img width="688" alt="Untitled 17" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/7ec6a19e-7fc2-43d9-9719-f72f99f122ba">   
 
 
 Verify the WAF policy has been created
