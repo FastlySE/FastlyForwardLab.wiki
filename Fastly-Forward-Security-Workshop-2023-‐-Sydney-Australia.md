@@ -372,7 +372,11 @@ To create a custom WAF rule do the following:
 * Navigate to **Rules→Site Rules**
 * Click “Add Site Rule”
 * Complete the Rule conditions to tag the right path
-* Instead of the default action of Block, click on “Add Signal”
+* Instead of the default action of Block, click on “Add Signal”   
+
+<img width="474" alt="Untitled 32" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/68b8af5d-44c7-4768-b7f4-3790429d17ea">
+
+
 * Create a relevant signal name of your choice 
 * Add a description to the rule
 * Click “Create site rule”
@@ -382,10 +386,11 @@ Navigate to the are of the DVWA website that you created for the rule and refres
 
 Investigate the activity that has been tagged by the custom signal in the Signal Dashboard, and also in the Requests Menu in the main areas.  
 
+<img width="865" alt="Untitled 33" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/fdd96144-7568-480f-841c-a28cb3aebd5b">  
 
 **Feel free to investigate the other areas of the NGWAF Console.**
 
-# I hope you enjoyed your time during this workshop!
+## I hope you enjoyed your time during this workshop!
 
 
 **Optional Exercise**
