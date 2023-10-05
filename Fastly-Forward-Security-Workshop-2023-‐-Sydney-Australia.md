@@ -447,7 +447,7 @@ When you start scanning/attacking a website, you will see the progress at the bo
 
 Press the Square next to it to stop the active scan in progress.
 
-### Owasp Exercise Complete
+### Owasp Zap Exercise Complete
 
 ***
 
