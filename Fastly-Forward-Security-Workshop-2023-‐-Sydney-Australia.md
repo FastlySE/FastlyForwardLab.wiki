@@ -432,15 +432,23 @@ When you first start OWASP Zap, you will be asked whether you want to have the s
 
 To launch a default attack, its just a matter of putting in the URL and clicking on attack. It will be enough to populate the WAF logs and Dashboards.   
 
-You can also customise the policy that OWASP Zap will use to attack a website by right clicking on the “Default Context” and selecting “Active Scan”.
+<img width="1244" alt="Untitled 22" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/72017029-f17d-4b7f-aead-2c7974d55d8d">   
 
 
+You can also customise the policy that OWASP Zap will use to attack a website by right clicking on the “Default Context” and selecting “Active Scan”.   
 
 
+<img width="862" alt="Untitled 23" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/39377828-1d87-4f4d-b197-e7e1114aae68">   
 
+When you start scanning/attacking a website, you will see the progress at the bottom. You can select the “Show Scan Progress” button (where the red arrow is pointing to) to see more details.   
 
-When you start scanning/attacking a website, you will see the progress at the bottom. You can select the “Show Scan Progress” button (where the red arrow is pointing to) to see more details.
+<img width="1704" alt="Untitled 24" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/3a3f0a59-af6e-4208-8ab2-d39add9691c4">   
+
 
 Press the Square next to it to stop the active scan in progress.
+
+### Owasp Exercise Complete
+
+***
 
 
