@@ -417,39 +417,20 @@ Its also a great way to populate the graphs and events within the WAF - which al
 
 To download OWASP ZAP, follow the link below:
 
+**ZAP – Download**   
 
-
-ZAP – Download
-The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
-https://www.zaproxy.org/download/
-
+`https://www.zaproxy.org/download/`   
 
 There is also a headless Docker version you could install if you have Docker installed on your laptop.
-
-
-
 Docker installation if preferred:
 
-ZAP – ZAP Docker User Guide
-The world’s most widely used web app scanner. Free and open source. Actively maintained by a dedicated international team of volunteers. A GitHub Top 1000 project.
-https://www.zaproxy.org/docs/docker/about/
+**ZAP – ZAP Docker User Guide:** `https://www.zaproxy.org/docs/docker/about/`   
 
+When you first start OWASP Zap, you will be asked whether you want to have the session persist - for this exercise its ok to keep the default of No.   
 
-When you first start OWASP Zap, you will be asked whether you want to have the session persist - for this exercise its ok to keep the default of No.
+<img width="522" alt="Untitled 21" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/cb945e46-49c3-4001-8ade-1bbad3b637ad">  
 
-
-
-
-
-
-
-
-To launch a default attack, its just a matter of putting in the URL and clicking on attack. It will be enough to populate the WAF logs and Dashboards.
-
-
-
-
-
+To launch a default attack, its just a matter of putting in the URL and clicking on attack. It will be enough to populate the WAF logs and Dashboards.   
 
 You can also customise the policy that OWASP Zap will use to attack a website by right clicking on the “Default Context” and selecting “Active Scan”.
 
