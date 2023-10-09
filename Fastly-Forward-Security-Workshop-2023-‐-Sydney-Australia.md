@@ -192,9 +192,10 @@ Call the API Token: TechLab
 
 ### While you are logged in, navigate to the dashboard page.   
 Do you see events in the Dashboard already - even though there isnt a WAF policy in place yet?  
-**NGWAF has built in protection for core OWASP Style threats without even needing a policy in place.  **.   
 
-**If you are curious - talk to the instructor to learn more about it **
+NGWAF has built in protection for core OWASP Style threats without even needing a policy in place.   
+
+If you are curious - talk to the instructor to learn more about it 
 
  
 
