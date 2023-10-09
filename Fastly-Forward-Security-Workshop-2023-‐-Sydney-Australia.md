@@ -195,7 +195,7 @@ Call the API Token: TechLab
 - Copy the contents of the WAF policy in the github repo (or download it) and save the file.  
 
 The Terraform files can be downloaded:
-https://github.com/FastlySE/FastlyForwardLab   
+https://github.com/FastlySE/FastlyForwardLab/tree/main/WAF_Policy
 
 The main terraform code utilises variables that need to be defined. We will do this in a variables file that resides in the same directory as the **main.tf** file.   
 
