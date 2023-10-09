@@ -415,9 +415,11 @@ Ensure the rule is set to blocking!
 
 Thank you!
 
-# Appendix
+# Appendix.  
 
-# OWASP Zap
+## Attack Tools
+
+### OWASP Zap
 
 
 OWASP Zap is a great tool that will allow you to not only crawl through a website directory structure and web pages, but also test for vulnerabilities like XSS and SQLi.
