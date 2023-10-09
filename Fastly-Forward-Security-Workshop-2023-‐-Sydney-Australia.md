@@ -117,7 +117,7 @@ Craft a SQL injection that will allow you to see all the users within the applic
    
 **Answer: **Enter the following in the User ID Field: `%' or '1'='1 `   
 
-This will create a SQL query in the backend that looks like the following:  
+This will create a SQL query in the backend that looks like the following ( 1=1 will always result in "true" and therefore the script will execute):  
 
 `SELECT first_name, last_name FROM users WHERE user_id = '%' or '1'='1';  `  
 
