@@ -188,7 +188,15 @@ https://docs.fastly.com/en/ngwaf/using-our-api
 
 <img width="518" alt="Untitled 13" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/70b6b63f-0eec-4c40-83c9-ecaf784b8d70">   
 
-Call the API Token: TechLab   
+Call the API Token: TechLab    
+
+### While you are logged in, navigate to the dashboard page.   
+Do you see events in the Dashboard already - even though there isnt a WAF policy in place yet?  
+**NGWAF has built in protection for core OWASP Style threats without even needing a policy in place.  **.   
+
+**If you are curious - talk to the instructor to learn more about it **
+
+ 
 
 ### Create Terraform Files   
 
