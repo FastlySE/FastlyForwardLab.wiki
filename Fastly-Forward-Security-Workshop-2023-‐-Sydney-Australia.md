@@ -6,7 +6,8 @@
 **Attendee Equipment**
 
 **Laptop**
-**Terraform CLI installation** (also possible with Terraform Cloud)
+**Terraform CLI installation** (also possible with Terraform Cloud)   
+
 **OWASP Zap Installation** (Optional but highly preferred)
 
 **Base outline:**
