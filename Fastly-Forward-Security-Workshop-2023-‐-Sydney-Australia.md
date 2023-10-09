@@ -41,8 +41,9 @@ The first time you login, you may be asked to setup the app. All you need to do 
 
 <img width="900" alt="Untitled 1" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/9dd1f2c2-0cba-49bb-9d22-47c13e6fc91b">
 
+   
 
-Click on “DVWA Security” and ensure it is set to Low
+**Click on “DVWA Security” and ensure it is set to Low**
 
 ## **Cross Site Scripting**
 ### Perform a variety of Cross Site Scripting (XSS) Attacks:    
