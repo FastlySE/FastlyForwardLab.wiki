@@ -12,7 +12,7 @@
 
 **Base outline:**
 * Example Attack being allowed through using DVWA App
-* Automate the WAF policy with Terraform - using the Gold Standard TF Template
+* Automate the WAF policy with Terraform - using the Fastly NGWAF Terraform Template
 * Re-send specific attack request to show it being blocked.
 * OWASP ZAP against the website to populate attacks (might use a different tool)
 * Reporting Discovery activity
