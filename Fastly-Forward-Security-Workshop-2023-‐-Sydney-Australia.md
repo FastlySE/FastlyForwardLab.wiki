@@ -314,7 +314,7 @@ You should be able to now see that there is two WAF rules in place - one for **O
 
 Using the DVWA Website (studentx.fastlylab.com), repeat the same attacks that were used in the first exercise. You should be seeing that the behaviour has changed and the attacks will be blocked.   
 
-**Alternatively, ask the instructor to launch attacks against your DVWA website to save time in the lab.  **   
+**Alternatively, ask the instructor to launch attacks against your DVWA website to save time in the lab.    **
 
 
 By default, when NGWAF blocks an attack, it returns a HTTP 406 Error back to the browser. Great for a B2B apps, but not always the best for Humans! This can be customised to include a custom block page by the Fastly Edge network - but if you see an error like below, then don’t be alarmed. As we can see its returning an HTTP 406 response.   
@@ -328,6 +328,31 @@ In the lab exercise, you should be seeing the following (very basic!) custom blo
 
 
 You can use tools like OWASP Zap to launch additional attacks against the DVWA Website. This will provide plenty of attacks to help view the logging and reporting information if time allows. Please see the Appendix for more information on using OWASP Zap.    
+
+**Exercise:**   
+Log into the Dashboard and try modifying one of the rules that the Terraform policy deployed.   
+
+Go to Rules -> Site Rules.   
+
+Navigate to the second rule and click Edit.   
+
+<img width="1094" alt="2023-10-23_15-54-28" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/efcb5f8d-2188-44ec-b157-eb5b96acd3a5">   
+
+Delete the first Attack Signal that is in the rule:   
+
+<img width="1094" alt="2023-10-23_15-54-28" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/a227d65d-374c-4cdb-895c-39770dfd15aa">   
+
+
+Scroll down and then click on Update
+
+<img width="399" alt="2023-10-23_15-59-02" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/ed7c945a-af13-4e8f-8cbe-195829d098ec">   
+
+Now go back to the command line and ask Terraform to see if there is any difference in the WAF policy deployed, to the WAF policy outlined in the Terraform plan.   
+
+Run the command - `terraform plan` and see what the output is. It will show you that the configs dont match and will outline what changes will be made the next time a `terraform apply` command is run.    
+
+Run the terraform apply command to bring back the deployed policy to a consistent state.   
+
 
 # WAF Reporting and Rule Tuning  
 
