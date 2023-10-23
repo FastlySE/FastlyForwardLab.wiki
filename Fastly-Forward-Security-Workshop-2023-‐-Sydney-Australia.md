@@ -391,8 +391,8 @@ If you want to view the complete information of the attack request, select “Vi
 * Signal Information
 
 
-<img width="1453" alt="Untitled 28" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/aed39514-760f-447a-9066-774115fb6a99">      
-
+<img width="1453" alt="Untitled 28" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/aed39514-760f-447a-9066-774115fb6a99"> 
+   
 
 **Exercise:** Investigate an attack payload generated from the command injection attack exercise.   
 
