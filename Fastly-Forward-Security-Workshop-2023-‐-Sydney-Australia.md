@@ -56,7 +56,13 @@ Perform a cross site scripting attack that will make a popup appear every time s
 
 <img width="885" alt="Untitled 4" src="https://github.com/FastlySE/FastlyForwardLab/assets/113071464/cb79e9a2-919b-4176-af2f-92802261d351">  
 
-Notice what happens when you navigate away and return to the webpage? Think about how could this be used in a real world app (the script being executed in the context of the user thats logged in). 
+Notice what happens when you navigate away and return to the webpage?   
+Think about how could this be used in a real world app:  
+- Some pasting HTML code that looks like an authentication form with the results being posted to the attackers website
+- Executing code in the context of the logged in user  
+
+
+
 
 ## Command Injection  
 
