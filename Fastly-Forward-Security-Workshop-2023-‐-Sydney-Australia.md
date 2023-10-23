@@ -31,8 +31,8 @@ If you want good guides or hints on how to perform different levels of attacks -
 
 URL: http://student<1-20>.fastlylab.com
 
-Username: admin
-
+Username: admin  
+Password: Talk to instructor   
 
 
 The first time you login, you may be asked to setup the app. All you need to do is click on the Create/Reset Database button, then login again.
