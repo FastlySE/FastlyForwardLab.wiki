@@ -229,7 +229,7 @@ You can also do this in other ways, including command line options to the Terraf
 See the docs on Environment Variables for more information: https://developer.hashicorp.com/terraform/language/values/variables   
 
 
-In this lab, we will be using the site.auto.tfvars file located in the github repository, however you can explicitly specifiy your own variables file on the command line, for example: `terraform apply -var-file="fastlyforward.tfvars"`  
+In this lab, we will be using the **site.auto.tfvars** file located in the github repository, however you can explicitly specifiy your own variables file on the command line, for example: `terraform apply -var-file="fastlyforward.tfvars"`  
 
 
 **Environment Variables Example**  
