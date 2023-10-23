@@ -231,6 +231,11 @@ See the docs on Environment Variables for more information: https://developer.ha
 
 In this lab, we will be using the **site.auto.tfvars** file located in the github repository, however you can explicitly specifiy your own variables file on the command line, for example: `terraform apply -var-file="fastlyforward.tfvars"`  
 
+Terraform also automatically loads a number of variable definitions files if they are present:    
+Files named exactly terraform.tfvars or terraform.tfvars.json.  
+Any files with names ending in .auto.tfvars or .auto.tfvars.json.  
+
+
 
 **Environment Variables Example**  
 
