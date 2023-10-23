@@ -226,6 +226,10 @@ The main terraform code utilises variables that need to be defined. We will do t
 
 You can also do this in other ways, including command line options to the Terraform command, or as environment variables in the shell. In this exercise, we are going to create a file to store the environment variables but feel free to use environment variables also.   
 
+See the docs on Environment Variables for more information: https://developer.hashicorp.com/terraform/language/values/variables   
+
+
+
 **Environment Variables Example**  
 
 `export NGWAF_CORP="fastlyforward"`  
