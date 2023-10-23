@@ -435,7 +435,7 @@ The administrator also has the ability to create custom signals - which allows a
 
 A common use for a custom rule would be if an application owner wanted to understand how much traffic specific areas of the website gets. You can create a custom signal to tag any traffic that reaches that location.   
 
-**Exercise: ** Create a custom signal to tag anytime someone goes to change the password of the DVWA app (which in this app is done via the CSRF Attack Section) - http://studentx.fastlylab.com/vulnerabilities/csrf/   
+**Exercise:** Create a custom signal to tag anytime someone goes to change the password of the DVWA app (which in this app is done via the CSRF Attack Section) - http://studentx.fastlylab.com/vulnerabilities/csrf/   
 
 To create a custom WAF rule do the following:
 
