@@ -329,6 +329,15 @@ In the lab exercise, you should be seeing the following (very basic!) custom blo
 
 You can use tools like OWASP Zap to launch additional attacks against the DVWA Website. This will provide plenty of attacks to help view the logging and reporting information if time allows. Please see the Appendix for more information on using OWASP Zap.    
 
+### Policy Consistency  
+
+The `terraform plan` command lets you preview the changes that Terraform plans to make to your infrastructure.   
+
+By default, when Terraform creates a plan it:   
+* Reads the current state of any already-existing remote objects to make sure that the Terraform state is up-to-date.
+* Compares the current configuration to the prior state and noting any differences.
+* Proposes a set of change actions that should, if applied, make the remote objects match the configuration.
+
 **Exercise:**   
 Log into the Dashboard and try modifying one of the rules that the Terraform policy deployed.   
 
