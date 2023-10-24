@@ -301,6 +301,9 @@ If the apply was successful, you should see the following:
 
 ### Verify the WAF policy has been created    
 
+**NGWAF Dashboard:**   
+
+**URL: **https://dashboard.signalsciences.net/
 
 Assuming the Terraform apply command has executed without any errors, you will now be able to see that the WAF policy has been created within the NGWAF Console.  
 
