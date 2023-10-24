@@ -193,9 +193,12 @@ Each student will need to log into the Fastly NGWAF Console and generate an API 
 
 **Login to the Fastly Next Gen WAF Console:**
 
-**URL:** https://dashboard.signalsciences.net
-**Username:** student<1-20>@fastlylab.com
-**Password:** (see instructor).  
+**URL:** https://dashboard.signalsciences.net    
+
+**Username:** student<1-20>@fastlylab.com    
+
+**Password:** (see instructor).    
+
 
 Generate the API Access Token for use with Terraform by following the following guides:   
 https://docs.fastly.com/en/ngwaf/using-our-api   
